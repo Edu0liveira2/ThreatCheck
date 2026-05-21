@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>ThreatCheck</title>
+    <link rel="stylesheet" href="popup.css">
+  </head>
+  <body>
+    <header class="header">
+      <div>
+        <h1>ThreatCheck</h1>
+        <p id="page-url">Pagina atual</p>
+      </div>
+      <div class="score" id="score-box">
+        <strong id="score-value">--</strong>
+        <span id="score-level">Carregando</span>
+      </div>
+    </header>
+
+    <nav class="tabs" aria-label="Secoes">
+      <button class="tab active" data-panel="overview">Resumo</button>
+      <button class="tab" data-panel="network">Conexoes</button>
+      <button class="tab" data-panel="storage">Storage</button>
+      <button class="tab" data-panel="cookies">Cookies</button>
+      <button class="tab" data-panel="threats">Ameacas</button>
+    </nav>
+
+    <main>
+      <section class="panel active" id="overview"></section>
+      <section class="panel" id="network"></section>
+      <section class="panel" id="storage"></section>
+      <section class="panel" id="cookies"></section>
+      <section class="panel" id="threats"></section>
+    </main>
+
+    <script src="popup.js"></script>
+  </body>
+</html>

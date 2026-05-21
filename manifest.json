@@ -1,0 +1,52 @@
+{
+  "manifest_version": 2,
+  "name": "ThreatCheck",
+  "version": "1.0.0",
+  "description": "Detecta vetores de rastreamento, privacidade e hijacking durante a navegacao web.",
+  "permissions": [
+    "activeTab",
+    "cookies",
+    "storage",
+    "tabs",
+    "webNavigation",
+    "webRequest",
+    "<all_urls>"
+  ],
+  "background": {
+    "scripts": [
+      "src/background.js"
+    ],
+    "persistent": true
+  },
+  "browser_action": {
+    "default_title": "ThreatCheck",
+    "default_popup": "popup/popup.html"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "<all_urls>"
+      ],
+      "js": [
+        "src/content.js"
+      ],
+      "run_at": "document_start",
+      "all_frames": true
+    }
+  ],
+  "web_accessible_resources": [
+    "src/injected.js"
+  ],
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "threatcheck@example.local",
+      "data_collection_permissions": {
+        "required": [
+          "none"
+        ],
+        "optional": []
+      },
+      "strict_min_version": "109.0"
+    }
+  }
+}
